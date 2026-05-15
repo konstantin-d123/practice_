@@ -21,4 +21,5 @@ class Calculator {
         val interest = amount - initial - totalToUp
         return Pair(amount, interest)
     }
+
 }
