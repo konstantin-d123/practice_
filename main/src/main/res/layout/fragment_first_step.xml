@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    >
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Параметры вклада"
+        android:textSize="28sp" />
+
+    <EditText
+        android:id="@+id/et_inial"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Стартовый взнос"
+        android:inputType="numberDecimal"
+        android:hint="Стартовый взнос"
+        />
+
+    <EditText
+        android:id="@+id/et_months"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Срок вклада"
+        android:inputType="number"
+        android:hint="Срок вклада"
+        />
+
+    <TextView
+        android:id="@+id/tv_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@android:color/holo_red_dark"
+        />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        >
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="В начало"
+            />
+
+        <Button
+            android:id="@+id/btn_next"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Далее"
+            />
+
+
+    </LinearLayout>
+
+
+
+
+</LinearLayout>

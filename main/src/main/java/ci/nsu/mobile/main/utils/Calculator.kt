@@ -1,6 +1,6 @@
 package ci.nsu.mobile.main.utils
 
-class Calculator {
+object Calculator {
     fun getInterestRate(months: Int): Double{
         return when{
             months < 6 -> 15.0
