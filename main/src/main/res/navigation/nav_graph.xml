@@ -1,70 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/nav_graph">
-
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mainFragment">
 
     <fragment
         android:id="@+id/mainFragment"
         android:name="ci.nsu.mobile.main.ui.MainFragment"
-        android:label="Main"
-        >
-        <action android:id="@+id/action_main_to_first" app:destination="@id/firstStepFragment"/>
-        <action android:id="@+id/action_main_to_history" app:destination="@id/secondStepFragment"/>
+        android:label="Main">
+        <action
+            android:id="@+id/action_main_to_first"
+            app:destination="@id/firstStepFragment" />
+        <action
+            android:id="@+id/action_main_to_history"
+            app:destination="@id/historyFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/firstStepFragment"
         android:name="ci.nsu.mobile.main.ui.FirstStepFragment"
-        android:label="FirstStep"
-        >
-        <action android:id="@+id/action_main_to_second" app:destination="@+id/secondStepFragment">
-            <argument android:name="initialAmount" app:argType="double"/>
-            <argument android:name="periodMonths" app:argType="integer"/>
+        android:label="FirstStep">
+        <action
+            android:id="@+id/action_first_to_second"
+            app:destination="@id/secondStepFragment">
+            <argument
+                android:name="initialAmount"
+                app:argType="double" />
+            <argument
+                android:name="periodMonths"
+                app:argType="integer" />
         </action>
     </fragment>
 
     <fragment
         android:id="@+id/secondStepFragment"
         android:name="ci.nsu.mobile.main.ui.SecondStepFragment"
-        android:label="SecondStep"
-        >
-        <argument android:name="initialAmount" app:argType="double"/>
-        <argument android:name="periodMonths" app:argType="integer"/>
+        android:label="SecondStep">
+        <argument
+            android:name="initialAmount"
+            app:argType="double" />
+        <argument
+            android:name="periodMonths"
+            app:argType="integer" />
         <action
             android:id="@+id/action_second_to_result"
-            app:destination="@+id/resultFragment"
-            >
-            <argument android:name="initialAmount" app:argType="double"/>
-            <argument android:name="periodMonths" app:argType="integer"/>
-            <argument android:name="interestRate" app:argType="double"/>
-            <argument android:name="monthlyToUp" app:argType="double" android:defaultValue="0.0" app:nullable="true"/>
-
+            app:destination="@id/resultFragment">
+            <argument
+                android:name="initialAmount"
+                app:argType="double" />
+            <argument
+                android:name="periodMonths"
+                app:argType="integer" />
+            <argument
+                android:name="interestRate"
+                app:argType="double" />
+            <argument
+                android:name="monthlyTopUp"
+                app:argType="double"
+                android:defaultValue="0.0"
+                app:nullable="true" />
         </action>
     </fragment>
 
     <fragment
         android:id="@+id/resultFragment"
-        android:name="ci.nsu.mobile.main.ui.resultFragment"
-        android:label="Result"
-        >
-        <argument android:name="initialAmount" app:argType="double"/>
-        <argument android:name="periodMonths" app:argType="integer"/>
-        <argument android:name="interestRate" app:argType="double"/>
-        <argument android:name="monthlyToUp" app:argType="double" android:defaultValue="0.0" app:nullable="true"/>
-        <action android:id="@+id/action_result_to_main"
-            app:popUpTo="@id/mainFragment"
+        android:name="ci.nsu.mobile.main.ui.ResultFragment"
+        android:label="Result">
+        <argument
+            android:name="initialAmount"
+            app:argType="double" />
+        <argument
+            android:name="periodMonths"
+            app:argType="integer" />
+        <argument
+            android:name="interestRate"
+            app:argType="double" />
+        <argument
+            android:name="monthlyTopUp"
+            app:argType="double"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_result_to_main"
             app:destination="@id/mainFragment"
-            />
+            app:popUpTo="@id/mainFragment"
+            app:popUpToInclusive="true" />
     </fragment>
+
     <fragment
         android:id="@+id/historyFragment"
         android:name="ci.nsu.mobile.main.ui.HistoryFragment"
-        android:label="History"
-        >
-        <action android:id="@+id/action_history_to_main"
-            app:popUpTo="@id/mainFragment"
+        android:label="History">
+        <action
+            android:id="@+id/action_history_to_main"
             app:destination="@id/mainFragment"
-            />
+            app:popUpTo="@id/mainFragment" />
     </fragment>
+
 </navigation>
